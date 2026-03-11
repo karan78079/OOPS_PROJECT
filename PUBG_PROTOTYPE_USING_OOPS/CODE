@@ -1,0 +1,159 @@
+#include<iostream>
+using namespace std;
+#include<vector>
+
+class Gun{
+public:
+    int ammo;
+    int damage;
+    int scope;
+};
+
+class Player{
+
+    class Helmet{  // only player can access this helmet
+        int hp;
+        int level;
+
+    public:
+        void setHp(int hp){
+            this->hp = hp;
+        }
+
+        void setLevel(int level){
+            this->level = level;
+        }
+
+        int getHp(){
+            return hp;
+        }
+
+        int getLevel(){
+            return level;
+        }
+    };
+
+private:
+    int health;
+    int age;
+    int score;
+    bool isalive;
+    Gun gun;
+    Helmet helmet;
+
+public:
+
+    int get_health(){
+        return health;
+    }
+
+    int get_age(){
+        return age;
+    }
+
+    int get_score(){
+        return score;
+    }
+
+    bool isAlive(){
+        return isalive;
+    }
+
+    Gun getGun(){
+        return gun;
+    }
+
+    void set_health(int health){
+        this->health = health;
+    }
+
+    void set_age(int age){
+        this->age = age;
+    }
+
+    void set_score(int score){
+        this->score = score;
+    }
+
+    void set_isAlive(bool health_scheck){
+        this->isalive = health_scheck;
+    }
+
+    void setGun(Gun gun){
+        this->gun = gun;
+    }
+
+    void setHelmet(int level){
+        Helmet *helmet = new Helmet;
+        helmet->setLevel(level);
+
+        int health = 0;
+
+        if(level==1){
+            health = 25;
+        }
+        else if(level==2){
+            health = 50;
+        }
+        else if(level==3){
+            health = 100;
+        }
+        else{
+            cout<<"ERROR INVAID: "<<endl;
+        }
+
+        helmet->setHp(health);
+        this->helmet = *helmet;
+    }
+};
+
+int addScore(Player a , Player b){
+    return a.get_score()+b.get_score();
+}
+
+Player get_max_score_player(Player a , Player b){
+    if(a.get_score()>b.get_score()){
+        return a;
+    }
+    else{
+        return b;
+    }
+}
+
+int main(){
+
+    Player karan;
+
+    karan.set_health(100);
+    karan.set_age(100);
+       karan.set_score(100);
+    karan.set_isAlive(true);
+
+    Player harsh;
+
+    harsh.set_health(100);
+          harsh.set_age(100);
+        harsh.set_score(120);
+    harsh.set_isAlive(true);
+
+    Gun akm;
+    akm.ammo = 100;
+    akm.damage = 50;
+    akm.scope = 2;
+
+    harsh.setGun(akm);
+
+    Gun awm;
+           awm.ammo = 500;
+    awm.damage = 80;
+    awm.scope = 5;
+
+    karan.setGun(awm);
+
+          Gun info = harsh.getGun();
+
+    cout<<info.damage<<endl;
+    cout<<info.scope<<endl;
+
+    return 0;
+}
